@@ -1,0 +1,540 @@
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1: Animated Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+
+</head>
+<style>
+    /* ==========================================================================
+   1. المتغيرات والتهيئة العامة (Custom Properties & Reset) - الثيم الأبيض
+   ========================================================================== */
+    :root {
+        --primary-color: #4f46e5;
+        /* لون أساسي - Indigo */
+        --secondary-color: #9333ea;
+        /* لون ثنائي - Purple */
+        --bg-dark: #ffffff;
+        /* خلفية الصفحة - أبيض ناصع */
+        --bg-card: #f8fafc;
+        /* خلفية البطاقات - رمادي فاتح جداً */
+        --text-main: #0f172a;
+        /* لون النصوص الرئيسي - داكن */
+        --text-muted: #64748b;
+        /* لون النصوص الفرعي - رمادي */
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* ==========================================================================
+   2. شريط التنقل (Navbar)
+   ========================================================================== */
+    .portfolio-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 10%;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition-smooth);
+        position: relative;
+    }
+
+    .nav-link:hover {
+        color: var(--text-main);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-color);
+        transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+    /* ==========================================================================
+   3. القسم الرئيسي (Hero Section) & Animations
+   ========================================================================== */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 10%;
+        text-align: center;
+        background: radial-gradient(circle at 80% 20%, rgba(79, 70, 229, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 20% 80%, rgba(147, 51, 234, 0.08) 0%, transparent 50%);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-content {
+        max-width: 800px;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hero-greeting {
+        color: var(--primary-color);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-name {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-role {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+    }
+
+    .btn-hero-primary {
+        background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        color: white;
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-hero-secondary {
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+    }
+
+    .btn-hero-secondary:hover {
+        background: rgba(79, 70, 229, 0.05);
+        transform: translateY(-5px);
+    }
+
+    /* ==========================================================================
+   4. التنسيقات المشتركة للأقسام (General Section Styles)
+   ========================================================================== */
+    section {
+        padding: 100px 10%;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-desc {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 4rem;
+    }
+
+    /* ==========================================================================
+   5. قسم المهارات (Skills Section)
+   ========================================================================== */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .skill-card {
+        background-color: var(--bg-card);
+        padding: 2.5rem 2rem;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        transition: var(--transition-smooth);
+        display: inline-block;
+    }
+
+    .skill-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary-color);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-card:hover .skill-icon {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    .skill-card h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+    }
+
+    .skill-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+   6. قسم المشاريع (Projects Section)
+   ========================================================================== */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .project-card {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .project-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition-smooth);
+    }
+
+    .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(79, 70, 229, 0.4));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        text-align: center;
+        opacity: 0;
+        transition: var(--transition-smooth);
+        transform: translateY(20px);
+    }
+
+    .project-overlay h3 {
+        font-size: 1.5rem;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+    }
+
+    .project-overlay p {
+        color: #cbd5e1;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .project-btn {
+        padding: 0.6rem 1.5rem;
+        background-color: #ffffff;
+        color: #0f172a;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: var(--transition-smooth);
+    }
+
+    .project-btn:hover {
+        background-color: var(--primary-color);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .project-card:hover .project-image {
+        transform: scale(1.1);
+    }
+
+    .project-card:hover .project-overlay {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ==========================================================================
+   7. قسم التواصل والفوتر (Contact & Footer)
+   ========================================================================== */
+    .contact-section {
+        text-align: center;
+        background: linear-gradient(to bottom, var(--bg-dark), rgba(79, 70, 229, 0.02));
+    }
+
+    .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .contact-link {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 0.8rem 2rem;
+        border-radius: 8px;
+        background-color: var(--bg-card);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: var(--transition-smooth);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .contact-link:hover {
+        color: white;
+        background-color: var(--primary-color);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.15);
+    }
+
+    .portfolio-footer {
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* ==========================================================================
+   8. التوافقية مع الشاشات المختلفة (Responsive Design)
+   ========================================================================== */
+    @media (max-width: 768px) {
+        .portfolio-nav {
+            padding: 1rem 5%;
+        }
+
+        .nav-menu {
+            gap: 1rem;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+        }
+
+        .hero-role {
+            font-size: 1.5rem;
+        }
+
+        section {
+            padding: 60px 5%;
+        }
+    }
+</style>
+
+<body>
+
+    <!-- =============================================
+         PORTFOLIO HTML - Style in portfolio.css
+         ============================================= -->
+
+    <!-- Navbar -->
+    <nav class="portfolio-nav">
+        <div class="nav-logo">Portfolio</div>
+        <ul class="nav-menu">
+            <li><a href="#hero-section" class="nav-link">Home</a></li>
+            <li><a href="#skills-section" class="nav-link">Skills</a></li>
+            <li><a href="#projects-section" class="nav-link">Projects</a></li>
+            <li><a href="#contact-section" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero-section">
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I am</p>
+            <h1 class="hero-name">Your Name</h1>
+            <p class="hero-role">Front-End Developer</p>
+            <p class="hero-desc">I create beautiful, responsive, and animated web experiences using modern CSS
+                techniques.</p>
+            <div class="hero-actions">
+                <a href="#projects-section" class="btn-hero-primary">View My Work</a>
+                <a href="#contact-section" class="btn-hero-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills-section">
+        <h2 class="section-title">My Skills</h2>
+        <p class="section-desc">Technologies and tools I work with</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">&#128421;</div>
+                <h3>HTML5</h3>
+                <p>Semantic markup and accessibility</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">&#127912;</div>
+                <h3>CSS3</h3>
+                <p>Animations, Grid, Flexbox</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">&#9889;</div>
+                <h3>JavaScript</h3>
+                <p>ES6+, DOM manipulation</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">&#128736;</div>
+                <h3>Git & GitHub</h3>
+                <p>Version control and collaboration</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">&#128241;</div>
+                <h3>Responsive Design</h3>
+                <p>Mobile-first approach</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">&#127775;</div>
+                <h3>Bootstrap</h3>
+                <p>Rapid UI development</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects-section">
+        <h2 class="section-title">My Projects</h2>
+        <p class="section-desc">Some of my recent work</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop"
+                    alt="Project 1" class="project-image">
+                <div class="project-overlay">
+                    <h3>E-Commerce Dashboard</h3>
+                    <p>HTML, CSS, JavaScript</p>
+                    <a href="#" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=300&fit=crop"
+                    alt="Project 2" class="project-image">
+                <div class="project-overlay">
+                    <h3>Weather Application</h3>
+                    <p>JavaScript, API Integration</p>
+                    <a href="#" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop"
+                    alt="Project 3" class="project-image">
+                <div class="project-overlay">
+                    <h3>Mobile App Landing</h3>
+                    <p>HTML, CSS, Bootstrap</p>
+                    <a href="#" class="project-btn">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-desc">Feel free to reach out for collaborations or just a friendly chat</p>
+        <div class="contact-links">
+            <a href="#" class="contact-link">Email</a>
+            <a href="#" class="contact-link">GitHub</a>
+            <a href="#" class="contact-link">LinkedIn</a>
+            <a href="#" class="contact-link">Twitter</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portfolio-footer">
+        <p>Built with pure CSS animations | Al-Aqsa University - Web Development 1</p>
+    </footer>
+
+    <script defer
+        src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447"
+        integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ=="
+        data-cf-beacon='{"version":"2024.11.0","token":"a1dabd9b83e64f32bc03a4b3ded9fb02","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
