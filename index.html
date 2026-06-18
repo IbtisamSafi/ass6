@@ -9,22 +9,14 @@
 
 </head>
 <style>
-    /* ==========================================================================
-   1. المتغيرات والتهيئة العامة (Custom Properties & Reset) - الثيم الأبيض
-   ========================================================================== */
+
     :root {
         --primary-color: #4f46e5;
-        /* لون أساسي - Indigo */
         --secondary-color: #9333ea;
-        /* لون ثنائي - Purple */
         --bg-dark: #ffffff;
-        /* خلفية الصفحة - أبيض ناصع */
         --bg-card: #f8fafc;
-        /* خلفية البطاقات - رمادي فاتح جداً */
         --text-main: #0f172a;
-        /* لون النصوص الرئيسي - داكن */
         --text-muted: #64748b;
-        /* لون النصوص الفرعي - رمادي */
         --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -43,9 +35,7 @@
         line-height: 1.6;
     }
 
-    /* ==========================================================================
-   2. شريط التنقل (Navbar)
-   ========================================================================== */
+ 
     .portfolio-nav {
         display: flex;
         justify-content: space-between;
@@ -101,9 +91,6 @@
         width: 100%;
     }
 
-    /* ==========================================================================
-   3. القسم الرئيسي (Hero Section) & Animations
-   ========================================================================== */
     .hero-section {
         min-height: 100vh;
         display: flex;
@@ -197,9 +184,6 @@
         transform: translateY(-5px);
     }
 
-    /* ==========================================================================
-   4. التنسيقات المشتركة للأقسام (General Section Styles)
-   ========================================================================== */
     section {
         padding: 100px 10%;
     }
@@ -217,9 +201,7 @@
         margin-bottom: 4rem;
     }
 
-    /* ==========================================================================
-   5. قسم المهارات (Skills Section)
-   ========================================================================== */
+
     .skills-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -263,9 +245,6 @@
         font-size: 0.95rem;
     }
 
-    /* ==========================================================================
-   6. قسم المشاريع (Projects Section)
-   ========================================================================== */
     .projects-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -339,9 +318,6 @@
         transform: translateY(0);
     }
 
-    /* ==========================================================================
-   7. قسم التواصل والفوتر (Contact & Footer)
-   ========================================================================== */
     .contact-section {
         text-align: center;
         background: linear-gradient(to bottom, var(--bg-dark), rgba(79, 70, 229, 0.02));
@@ -382,9 +358,6 @@
         border-top: 1px solid rgba(0, 0, 0, 0.05);
     }
 
-    /* ==========================================================================
-   8. التوافقية مع الشاشات المختلفة (Responsive Design)
-   ========================================================================== */
     @media (max-width: 768px) {
         .portfolio-nav {
             padding: 1rem 5%;
@@ -429,7 +402,7 @@
     <section class="hero-section" id="hero-section">
         <div class="hero-content">
             <p class="hero-greeting">Hello, I am</p>
-            <h1 class="hero-name">Your Name</h1>
+            <h1 class="hero-name">Ibtisam Safi</h1>
             <p class="hero-role">Front-End Developer</p>
             <p class="hero-desc">I create beautiful, responsive, and animated web experiences using modern CSS
                 techniques.</p>
@@ -518,10 +491,10 @@
         <h2 class="section-title">Get In Touch</h2>
         <p class="section-desc">Feel free to reach out for collaborations or just a friendly chat</p>
         <div class="contact-links">
-            <a href="#" class="contact-link">Email</a>
-            <a href="#" class="contact-link">GitHub</a>
-            <a href="#" class="contact-link">LinkedIn</a>
-            <a href="#" class="contact-link">Twitter</a>
+            <a href="mailto:ibtisamsafi@example.com" class="contact-link">Email</a>
+            <a href="https://github.com/ibtisamsafi" class="contact-link">GitHub</a>
+            <a href="https://linkedin.com/in/ibtisamsafi" class="contact-link">LinkedIn</a>
+            <a href="https://twitter.com/ibtisamsafi" class="contact-link">Twitter</a>
         </div>
     </section>
 
